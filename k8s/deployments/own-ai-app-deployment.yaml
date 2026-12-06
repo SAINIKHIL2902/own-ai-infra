@@ -21,7 +21,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
         - name: own-ai-app
-          image: dockerhub8790974548/own-ai:v1.0.2
+          image: us-central1-docker.pkg.dev/project-eff27aa3-a45d-4552-8f0/own-ai/own-ai:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
