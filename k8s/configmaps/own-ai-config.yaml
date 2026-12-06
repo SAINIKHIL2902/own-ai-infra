@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: own-ai-config
+  namespace: own-ai
+data:
+  OLLAMA_BASE_URL: "http://ollama-service:11434"
+  OLLAMA_MODEL: "llama3.2:1b"
+  OLLAMA_TIMEOUT: "120"
+  SQLITE_DB_PATH: "data/user.db"
+  KAFKA_ENABLED: "false"
+  GEMINI_MODEL: "gemini-3.5-flash-lite"
+  LOCAL_MIN_SUITABILITY: "0.70"
+  LOCAL_MIN_CONFIDENCE: "0.65"
+  LOCAL_MAX_CONTEXT_CHARS: "6000"

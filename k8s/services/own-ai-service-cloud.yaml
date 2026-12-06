@@ -1,0 +1,21 @@
+# External Cloud LoadBalancer (GKE / EKS / AKS)
+apiVersion: v1
+kind: Service
+metadata:
+  name: own-ai-service
+  namespace: own-ai
+  labels:
+    app: own-ai
+spec:
+  type: LoadBalancer
+  selector:
+    app: own-ai
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8000
+    - name: app
+      protocol: TCP
+      port: 8000
+      targetPort: 8000

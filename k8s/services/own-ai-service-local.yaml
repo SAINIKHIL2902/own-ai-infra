@@ -1,0 +1,17 @@
+# Local Cluster NodePort Service (Docker Desktop / Minikube / K3s)
+apiVersion: v1
+kind: Service
+metadata:
+  name: own-ai-service
+  namespace: own-ai
+  labels:
+    app: own-ai
+spec:
+  type: NodePort
+  selector:
+    app: own-ai
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+      nodePort: 30080

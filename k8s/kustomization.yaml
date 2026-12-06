@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespaces/own-ai-namespace.yaml
+  - configmaps/own-ai-config.yaml
+  - pvcs/own-ai-data-pvc.yaml
+  - pvcs/ollama-models-pvc.yaml
+  - deployments/ollama-deployment.yaml
+  - deployments/own-ai-app-deployment.yaml
+  - services/ollama-service.yaml
+  - services/own-ai-service-cloud.yaml
