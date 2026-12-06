@@ -1,0 +1,12 @@
+# Environment & secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Local volume mounts
+data/
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
