@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: own-ai-ingress
+  namespace: own-ai
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    networking.gke.io/managed-certificates: "own-ai-ssl-cert"
+spec:
+  defaultBackend:
+    service:
+      name: own-ai-service
+      port:
+        number: 80

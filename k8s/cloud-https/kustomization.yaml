@@ -1,0 +1,12 @@
+# HTTPS Cloud Kustomization (No in-cluster Ollama + GKE Managed SSL Ingress)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../namespaces/own-ai-namespace.yaml
+  - ../configmaps/own-ai-config.yaml
+  - ../pvcs/own-ai-data-pvc.yaml
+  - ../deployments/own-ai-app-deployment.yaml
+  - ../services/own-ai-service-cloud.yaml
+  - ../ingress/own-ai-cert.yaml
+  - ../ingress/own-ai-ingress.yaml
