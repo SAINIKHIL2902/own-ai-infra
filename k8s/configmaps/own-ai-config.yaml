@@ -15,3 +15,4 @@ data:
   LOCAL_MAX_CONTEXT_CHARS: "6000"
   GCS_BUCKET_NAME: "own-ai-data-profiles-sync"
   GCS_PREFIX: "own-ai"
+  GOOGLE_CLIENT_ID: ""
