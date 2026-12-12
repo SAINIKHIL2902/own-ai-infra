@@ -5,8 +5,8 @@ kind: Kustomization
 resources:
   - ../namespaces/own-ai-namespace.yaml
   - ../configmaps/own-ai-config.yaml
-  - ../pvcs/own-ai-data-pvc.yaml
+  - ../volumes/pvcs/own-ai-data-pvc.yaml
   - ../deployments/own-ai-app-deployment.yaml
   - ../services/own-ai-service-cloud.yaml
-  - ../ingress/own-ai-cert.yaml
-  - ../ingress/own-ai-ingress.yaml
+  - ../network/own-ai-cert.yaml
+  - ../network/own-ai-ingress.yaml

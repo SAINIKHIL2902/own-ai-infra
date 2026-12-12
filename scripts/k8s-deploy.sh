@@ -35,7 +35,7 @@ fi
 echo "📄 Applying Namespaces, ConfigMaps, PVCs, and Deployments..."
 kubectl apply -f k8s/namespaces/
 kubectl apply -f k8s/configmaps/
-kubectl apply -f k8s/pvcs/
+kubectl apply -f k8s/volumes/pvcs/
 kubectl apply -f k8s/deployments/
 kubectl apply -f k8s/services/ollama-service.yaml
 

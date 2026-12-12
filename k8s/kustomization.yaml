@@ -4,8 +4,8 @@ kind: Kustomization
 resources:
   - namespaces/own-ai-namespace.yaml
   - configmaps/own-ai-config.yaml
-  - pvcs/own-ai-data-pvc.yaml
-  - pvcs/ollama-models-pvc.yaml
+  - volumes/pvcs/own-ai-data-pvc.yaml
+  - volumes/pvcs/ollama-models-pvc.yaml
   - deployments/ollama-deployment.yaml
   - deployments/own-ai-app-deployment.yaml
   - services/ollama-service.yaml

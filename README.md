@@ -15,18 +15,26 @@ own-ai-infra/
 │   │   └── own-ai-config.yaml
 │   ├── secrets/
 │   │   └── own-ai-secrets.example.yaml   # Template only (never commit real secrets)
-│   ├── pvs/                              # PersistentVolumes (if using static storage)
-│   ├── pvcs/
-│   │   ├── own-ai-data-pvc.yaml
-│   │   └── ollama-models-pvc.yaml
+│   ├── volumes/
+│   │   ├── pvs/                          # PersistentVolumes (if using static storage)
+│   │   └── pvcs/
+│   │       ├── own-ai-data-pvc.yaml
+│   │       └── ollama-models-pvc.yaml
 │   ├── deployments/
 │   │   ├── ollama-deployment.yaml
 │   │   └── own-ai-app-deployment.yaml
 │   ├── pods/                             # Standalone / debug pod manifests
 │   ├── services/
 │   │   ├── ollama-service.yaml
-│   │   ├── own-ai-service-cloud.yaml     # LoadBalancer (GKE / EKS / AKS)
+│   │   ├── own-ai-service-cloud.yaml     # LoadBalancer / ClusterIP-NEG (GKE / EKS / AKS)
 │   │   └── own-ai-service-local.yaml     # NodePort (30080)
+│   ├── network/
+│   │   ├── own-ai-cert.yaml              # GKE ManagedCertificate (HTTPS SSL)
+│   │   └── own-ai-ingress.yaml           # GKE Ingress routing & TLS termination
+│   ├── cloud-https/
+│   │   └── kustomization.yaml            # Cloud app + Managed SSL Ingress (no in-cluster Ollama)
+│   ├── cloud-no-ollama/
+│   │   └── kustomization.yaml            # Cloud app only (Ollama runs on user's laptop)
 │   └── kustomization.yaml                # Applies full cloud stack via `kubectl apply -k k8s/`
 ├── scripts/
 │   └── k8s-deploy.sh                     # Automated deployment (`local` or `cloud`)
